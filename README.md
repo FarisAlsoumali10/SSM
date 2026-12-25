@@ -14,9 +14,9 @@ zero-dependency Rust (`std` only):
 - No automatic remediation. `Action::ThrottleTestProcess` is only a decision
   label in Phase 1.
 
-See [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) and
-[docs/RULES.md](docs/RULES.md) for the architecture, state machine, and coding
-rules.
+See [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md),
+[docs/RULES.md](docs/RULES.md), and [docs/SECURITY.md](docs/SECURITY.md) for
+the architecture, coding rules, and SE 3221-aligned security standard.
 
 ## Verification Commands
 

@@ -45,3 +45,8 @@
 
 - Never read the system clock directly inside `controlplane`. Pass all
   timestamps via `UpdateEvent` and `TickBatch`.
+
+## Security Standard
+
+See [SECURITY.md](SECURITY.md) for the SE 3221-aligned security standard,
+Phase 1 traceability matrix, known gaps, and phase gate checklist.
