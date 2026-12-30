@@ -1,9 +1,12 @@
 #![forbid(unsafe_code)]
 
-pub mod engine;
+mod engine;
 
 pub use engine::{
-    upper_threshold, Action, ActivityContext, BaselineKey, BaselineStats, BreachTracker,
-    ControlPlaneEngine, Decision, EngineConfig, InstanceKey, MetricValue, PowerContext,
-    ProcessSample, SystemState, TickBatch, UpdateEvent,
+    Action, ActivityContext, ConfigError, ControlPlaneEngine, Decision, DecisionReason,
+    EngineConfig, MetricValue, PowerContext, ProcessSample, SystemState, TickBatch, UpdateEvent,
 };
+
+#[cfg(test)]
+#[allow(clippy::unwrap_used, clippy::expect_used, clippy::panic)]
+mod engine_tests;
