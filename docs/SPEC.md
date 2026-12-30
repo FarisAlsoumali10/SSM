@@ -73,7 +73,7 @@ Only after EGM review approval of this spec, implement:
 
 - [src/lib.rs](../src/lib.rs): `pub mod controlplane;` (1 line).
 - [src/controlplane/mod.rs](../src/controlplane/mod.rs): `#![forbid(unsafe_code)]`, `mod engine;`, explicit public re-exports (no unused getters or types), and `#[cfg(test)] #[allow(clippy::unwrap_used, clippy::expect_used, clippy::panic)] mod engine_tests;`.
-- [src/controlplane/engine.rs](../src/controlplane/engine.rs): single file, `671` lines under `cargo fmt` (`340` lines types/config/helpers + `331` lines `impl ControlPlaneEngine`), zero hot-path `format!()`, single `Decision` builder helper, and `try_new` validation.
+- [src/controlplane/engine.rs](../src/controlplane/engine.rs): single file, `669` lines under `cargo fmt` (`340` lines types/config/helpers + `329` lines `impl ControlPlaneEngine`), zero hot-path `format!()`, single `Decision` builder helper, and `try_new` validation.
 - [src/controlplane/engine_tests.rs](../src/controlplane/engine_tests.rs): covers R1–R10 and R12 (sustained 3-tick `AlertAndRecommend` / `ThrottleTestProcess` escalation with `breach_duration == 10s`).
 - Verify with `cargo fmt --check && cargo clippy --all-targets -- -D warnings && cargo test`.
 

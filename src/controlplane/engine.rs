@@ -615,13 +615,13 @@ impl ControlPlaneEngine {
             trackers.remove(&ik);
             return;
         }
+        d.related_updates = meta.0.to_vec();
+        d.dropped_updates = meta.1;
         let is_full = trackers.len() >= cfg.max_breach_trackers;
         let (count, first_breach_at, last_breach_at) = match trackers.get_mut(&ik) {
             None if is_full => {
                 d.action = Action::ObserveOnly;
                 d.reason = DecisionReason::TrackerCapacityReached;
-                d.related_updates = meta.0.to_vec();
-                d.dropped_updates = meta.1;
                 return;
             }
             None => {
@@ -645,8 +645,6 @@ impl ControlPlaneEngine {
                 )
             }
         };
-        d.related_updates = meta.0.to_vec();
-        d.dropped_updates = meta.1;
         d.first_breach_at = Some(first_breach_at);
         d.last_breach_at = Some(last_breach_at);
         d.breach_duration = Some(
